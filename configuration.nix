@@ -203,6 +203,7 @@
     gtk4
     wrapGAppsHook4
     pkgs.winePackages.yabridge
+    nodejs
   ];
 
   # Set nvim as system editor
