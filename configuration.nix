@@ -74,6 +74,16 @@
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
+  # Auto-discover network printers
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
+  # The "Print Settings" GUI app + its D-Bus helper
+  services.system-config-printer.enable = true;
+
   # Enable flatpak
   services.flatpak.enable = true;
 
@@ -204,6 +214,7 @@
     wrapGAppsHook4
     pkgs.winePackages.yabridge
     nodejs
+    pkgs.system-config-printer
   ];
 
   # Set nvim as system editor
