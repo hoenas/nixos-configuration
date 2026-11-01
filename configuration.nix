@@ -121,6 +121,14 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  # qgroundcontrol 4.4.5 builds with -Werror and trips gcc 16's
+  # unused-but-set-variable. Drop when nixpkgs bumps the package.
+  nixpkgs.overlays = [
+    (final: prev: {
+      qgroundcontrol = prev.qgroundcontrol.overrideAttrs { NIX_CFLAGS_COMPILE = "-Wno-error"; };
+    })
+  ];
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.jonas = {
     isNormalUser = true;
@@ -168,6 +176,16 @@
 
     shell = pkgs.zsh;
 
+  };
+
+  # ArtCraft apps (from the craftapps flake input, not in nixpkgs)
+  programs.craftapps = {
+    enable = true;
+    apps.lightcraft.enable = true;
+    apps.photocraft.enable = true;
+    apps.filmcraft.enable = true;
+    apps.cadcraft.enable = true;
+    apps.pdfcraft.enable = true;
   };
 
   programs.gamemode.enable = true;
