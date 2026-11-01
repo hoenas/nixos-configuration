@@ -149,6 +149,7 @@
     prusa-slicer
     orca-slicer
     qgroundcontrol
+    bitwig-studio6
     # Dev tools
     kitty
     vscode
