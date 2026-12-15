@@ -222,6 +222,7 @@
     # Util
     tree
     htop
+    btop
     neovim
     kitty
     kitty-themes
