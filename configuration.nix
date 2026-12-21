@@ -188,6 +188,7 @@
     apps.cadcraft.enable = true;
     apps.pdfcraft.enable = true;
     apps.wordcraft.enable = true;
+    apps.gridcraft.enable = true;
   };
 
   programs.gamemode.enable = true;
