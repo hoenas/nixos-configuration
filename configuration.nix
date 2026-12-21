@@ -74,6 +74,10 @@
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
+  # Install scanner drivers through SANE
+  services.udev.packages = [ pkgs.sane-airscan ];
+  services.ipp-usb.enable = true;
+
   # Auto-discover network printers
   services.avahi = {
     enable = true;
@@ -133,7 +137,7 @@
   users.users.jonas = {
     isNormalUser = true;
     description = "Jonas";
-    extraGroups = [ "networkmanager" "wheel" "dialout" "docker" ];
+    extraGroups = [ "networkmanager" "wheel" "dialout" "docker" "scanner" "lp" ];
     packages = with pkgs; [
     # General stuff
     nerd-fonts.adwaita-mono
