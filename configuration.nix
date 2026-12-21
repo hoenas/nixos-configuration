@@ -78,6 +78,14 @@
   services.udev.packages = [ pkgs.sane-airscan ];
   services.ipp-usb.enable = true;
 
+  # Enable SANE scanner support and driverless AirScan backend
+  hardware.sane = {
+    enable = true;
+    extraBackends = [ pkgs.sane-airscan ];
+  };
+
+
+
   # Auto-discover network printers
   services.avahi = {
     enable = true;
@@ -177,6 +185,7 @@
     telegram-desktop
     # Support NTFS of external drive
     ntfs3g
+    simple-scan
     ];
 
     shell = pkgs.zsh;
